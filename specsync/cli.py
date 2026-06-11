@@ -149,6 +149,12 @@ def cmd_sync(args) -> int:
             _say(f"  [{lang}] {Path(e.file).name}: {e.action}")
     report["transform_edits"] = edits
 
+    from .oracle import derive_properties
+    report["properties"] = [
+        {"id": p.id, "kind": p.kind, "path": p.path,
+         "description": p.description}
+        for p in derive_properties(new, changes)]
+
     _say(f"[3/5] verification: deriving oracle, generating property suites, "
          f"running (repair loop capped at {args.max_iterations})")
     with tempfile.TemporaryDirectory(prefix="specsync_") as tmp:
@@ -192,6 +198,15 @@ def cmd_sync(args) -> int:
     return 1
 
 
+def cmd_dashboard(args) -> int:
+    from .dashboard import write_dashboard
+    out = (Path(args.out) if args.out
+           else Path(args.report).with_suffix(".html"))
+    write_dashboard(args.report, out)
+    _say(f"dashboard written to {out} — open it in a browser")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="specsync", description=__doc__)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -217,6 +232,13 @@ def main(argv=None) -> int:
                         help="report JSON path (default <repo>/specsync-"
                              "report.json)")
     p_sync.set_defaults(fn=cmd_sync)
+
+    p_dash = sub.add_parser("dashboard", help="render a run report as a "
+                                              "self-contained HTML replay")
+    p_dash.add_argument("report")
+    p_dash.add_argument("-o", "--out", default=None,
+                        help="output HTML path (default alongside report)")
+    p_dash.set_defaults(fn=cmd_dashboard)
 
     args = ap.parse_args(argv)
     return args.fn(args)
