@@ -1,0 +1,7 @@
+tools/javadeps/lib/
+workspace/
+__pycache__/
+*.pyc
+.hypothesis/
+*.class
+.pytest_cache/
