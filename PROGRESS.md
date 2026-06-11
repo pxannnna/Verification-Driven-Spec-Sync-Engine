@@ -5,7 +5,7 @@ Running log of stage gates. Updated after every gate.
 | Stage | Status | Gate evidence |
 |---|---|---|
 | Plan | ✅ done | PLAN.md written, checked against goal |
-| A — Parser | ⬜ not started | |
+| A — Parser | ✅ done | `tests/test_parser.py` (7 tests): full expectation of every register/field/access/reset/offset in v1+v2, four-change delta isolation, dict round-trip. All green. |
 | B — Differ | ⬜ not started | |
 | C — Generators | ⬜ not started | |
 | D — Oracle + property tests | ⬜ not started | |

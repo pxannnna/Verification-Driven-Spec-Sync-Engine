@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device schemaVersion="1.1">
+  <name>AURA</name>
+  <version>2.0</version>
+  <description>AURA200 - fictional audio/sensor control device, next variant (synthetic demo spec)</description>
+  <addressUnitBits>8</addressUnitBits>
+  <width>32</width>
+  <size>32</size>
+  <access>read-write</access>
+  <resetValue>0x00000000</resetValue>
+  <resetMask>0xFFFFFFFF</resetMask>
+  <peripherals>
+    <peripheral>
+      <name>AUDIO</name>
+      <description>Audio front-end with per-channel control</description>
+      <baseAddress>0x40000000</baseAddress>
+      <registers>
+        <cluster>
+          <dim>2</dim>
+          <dimIncrement>0x10</dimIncrement>
+          <name>CH[%s]</name>
+          <description>Audio channel block</description>
+          <addressOffset>0x0</addressOffset>
+          <register>
+            <name>CTRL</name>
+            <description>Channel control</description>
+            <addressOffset>0x0</addressOffset>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+              <field>
+                <name>EN</name>
+                <description>Channel enable</description>
+                <bitOffset>0</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+              <field>
+                <name>GAIN</name>
+                <description>Channel gain</description>
+                <bitOffset>1</bitOffset>
+                <bitWidth>4</bitWidth>
+              </field>
+              <field>
+                <name>MUTE</name>
+                <description>Channel mute</description>
+                <bitOffset>5</bitOffset>
+                <bitWidth>1</bitWidth>
+              </field>
+            </fields>
+          </register>
+          <register>
+            <name>LEVEL</name>
+            <description>Measured channel level</description>
+            <addressOffset>0x4</addressOffset>
+            <access>read-only</access>
+            <resetValue>0x00000000</resetValue>
+          </register>
+        </cluster>
+        <register>
+          <name>MASTER</name>
+          <description>Master mix control</description>
+          <addressOffset>0x40</addressOffset>
+          <access>read-write</access>
+          <resetValue>0x00000080</resetValue>
+          <fields>
+            <field>
+              <name>VOL</name>
+              <description>Master volume</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>SENS</name>
+      <description>Sensor interface</description>
+      <baseAddress>0x40010000</baseAddress>
+      <registers>
+        <register>
+          <name>CFG</name>
+          <description>Sensor configuration</description>
+          <addressOffset>0x0</addressOffset>
+          <access>read-write</access>
+          <resetValue>0x00000001</resetValue>
+          <fields>
+            <field>
+              <name>MODE</name>
+              <description>Acquisition mode</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>3</bitWidth>
+            </field>
+            <field>
+              <name>SCALE</name>
+              <description>Measurement range select</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>DATA</name>
+          <description>Latest sample</description>
+          <addressOffset>0x4</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
+        </register>
+        <register>
+          <name>CALIB</name>
+          <description>Calibration trim</description>
+          <addressOffset>0x8</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>OFFSET</name>
+              <description>Calibration offset trim</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>CLK</name>
+      <description>Clock control</description>
+      <baseAddress>0x40020000</baseAddress>
+      <registers>
+        <register>
+          <name>CR</name>
+          <description>Clock control register</description>
+          <addressOffset>0x0</addressOffset>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>SRC</name>
+              <description>Clock source select</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+            <field>
+              <name>DIV</name>
+              <description>Clock divider</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>6</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SR</name>
+          <description>Clock status register</description>
+          <addressOffset>0x4</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x00000001</resetValue>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>SYSCTL</name>
+      <description>System control</description>
+      <baseAddress>0x40030000</baseAddress>
+      <registers>
+        <register>
+          <name>ID</name>
+          <description>Device identification</description>
+          <addressOffset>0x0</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x0000A100</resetValue>
+        </register>
+        <register>
+          <name>RESET</name>
+          <description>Software reset trigger</description>
+          <addressOffset>0x4</addressOffset>
+          <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
+        </register>
+        <register>
+          <name>STATUS</name>
+          <description>System status flags</description>
+          <addressOffset>0x8</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
+        </register>
+      </registers>
+    </peripheral>
+  </peripherals>
+</device>
