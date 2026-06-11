@@ -73,8 +73,11 @@ def run_junit(classes_dirs: list[Path], include_pattern: str = ".*Properties",
 def import_generated_python(pkg_root: Path, package: str):
     """Import (or re-import) a generated package from pkg_root."""
     pkg_root = str(Path(pkg_root).resolve())
-    if pkg_root not in sys.path:
-        sys.path.insert(0, pkg_root)
+    # Always (re-)prioritise this root: several different generations of the
+    # same package can be imported in one process (surface checks, battery).
+    if pkg_root in sys.path:
+        sys.path.remove(pkg_root)
+    sys.path.insert(0, pkg_root)
     # Drop any previously imported generation of the same package.
     for name in [n for n in list(sys.modules) if n == package
                  or n.startswith(package + ".")]:
