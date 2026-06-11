@@ -49,7 +49,7 @@ def run_java(main_class: str, classpath: list[Path | str],
 
 
 def run_junit(classes_dirs: list[Path], include_pattern: str = ".*Properties",
-              ) -> subprocess.CompletedProcess:
+              reports_dir: Path | None = None) -> subprocess.CompletedProcess:
     """Run jqwik/JUnit-platform tests found in classes_dirs via the console
     launcher. Returns the completed process (exit 0 iff all tests passed)."""
     cp = ":".join(str(d) for d in classes_dirs) + ":" + java_deps_classpath()
@@ -65,6 +65,8 @@ def run_junit(classes_dirs: list[Path], include_pattern: str = ".*Properties",
         "--disable-ansi-colors",
         "--disable-banner",
     ]
+    if reports_dir is not None:
+        cmd += ["--reports-dir", str(reports_dir)]
     return subprocess.run(cmd, capture_output=True, text=True)
 
 

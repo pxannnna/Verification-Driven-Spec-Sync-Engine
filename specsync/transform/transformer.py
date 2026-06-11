@@ -244,13 +244,16 @@ def transform(language: str, lib_dir: str | Path, old_device: Device,
                            old_device.peripheral(c.peripheral)
                            .register(c.register))
                 if c.old_access.writable and not c.new_access.writable:
-                    src = regions.remove_region(src, ad.cc, "WRITE", rpath)
                     if not faulted:
-                        for f in old_reg.fields:
-                            fp = f"{rpath}.{f.name}"
-                            if regions.has_region(src, ad.cc, "SETTER", fp):
-                                src = regions.remove_region(src, ad.cc,
-                                                            "SETTER", fp)
+                        # (fault mode leaves write() in place — a partial
+                        # transform that still compiles, so the violation is
+                        # caught by the property suite, not the compiler)
+                        src = regions.remove_region(src, ad.cc, "WRITE", rpath)
+                    for f in old_reg.fields:
+                        fp = f"{rpath}.{f.name}"
+                        if regions.has_region(src, ad.cc, "SETTER", fp):
+                            src = regions.remove_region(src, ad.cc,
+                                                        "SETTER", fp)
                 if c.old_access.readable and not c.new_access.readable:
                     for kind in ("READ", "GETTER", "SETTER"):
                         for f in old_reg.fields:
@@ -263,7 +266,7 @@ def transform(language: str, lib_dir: str | Path, old_device: Device,
                     src, ad.cc, "REG", rpath,
                     lambda r: r.replace(f"Access: {c.old_access.value}",
                                         f"Access: {c.new_access.value}"))
-                action = (f"FAULT INJECTED: write() removed but setters left"
+                action = (f"FAULT INJECTED: setters removed but write() left"
                           if faulted else
                           f"access {c.old_access.value} -> "
                           f"{c.new_access.value}: invalidated accessors removed")
