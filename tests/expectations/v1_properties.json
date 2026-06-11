@@ -1,0 +1,1858 @@
+[
+  {
+    "id": "prop:channel.count:AUDIO.CH",
+    "kind": "channel.count",
+    "path": "AUDIO.CH",
+    "description": "AUDIO.CH: exactly 4 channels; indices [-1, 4] rejected",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "count": 4,
+      "rejected_indices": [
+        -1,
+        4
+      ]
+    }
+  },
+  {
+    "id": "prop:channel.addressing:AUDIO.CH",
+    "kind": "channel.addressing",
+    "path": "AUDIO.CH",
+    "description": "AUDIO.CH: channel i registers sit at base+offset+i*stride (stride 0x10)",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "base_addresses": [
+        1073741824,
+        1073741840,
+        1073741856,
+        1073741872
+      ],
+      "registers": [
+        {
+          "register": "CTRL",
+          "address_offset": 0
+        },
+        {
+          "register": "LEVEL",
+          "address_offset": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:AUDIO.CH.CTRL",
+    "kind": "surface.register_exists",
+    "path": "AUDIO.CH.CTRL",
+    "description": "AUDIO.CH.CTRL: a typed register accessor exists",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:AUDIO.CH.CTRL",
+    "kind": "reset.value",
+    "path": "AUDIO.CH.CTRL",
+    "description": "AUDIO.CH.CTRL: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:AUDIO.CH.CTRL",
+    "kind": "access.read_value",
+    "path": "AUDIO.CH.CTRL",
+    "description": "AUDIO.CH.CTRL: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_accepted:AUDIO.CH.CTRL",
+    "kind": "access.write_accepted",
+    "path": "AUDIO.CH.CTRL",
+    "description": "AUDIO.CH.CTRL: write(v) stores v (masked to 32 bits) at the spec address",
+    "params": {
+      "size": 32,
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:AUDIO.CH.CTRL.EN",
+    "kind": "surface.field_exists",
+    "path": "AUDIO.CH.CTRL.EN",
+    "description": "AUDIO.CH.CTRL.EN: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "EN",
+      "bit_offset": 0,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 1
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:AUDIO.CH.CTRL.EN",
+    "kind": "field.roundtrip",
+    "path": "AUDIO.CH.CTRL.EN",
+    "description": "AUDIO.CH.CTRL.EN: for all v in [0, 1], set(v) then get() returns v",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "EN",
+      "bit_offset": 0,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 1
+    }
+  },
+  {
+    "id": "prop:field.width_bound:AUDIO.CH.CTRL.EN",
+    "kind": "field.width_bound",
+    "path": "AUDIO.CH.CTRL.EN",
+    "description": "AUDIO.CH.CTRL.EN: set(v) rejects every v in [2, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "EN",
+      "bit_offset": 0,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 1
+    }
+  },
+  {
+    "id": "prop:field.position:AUDIO.CH.CTRL.EN",
+    "kind": "field.position",
+    "path": "AUDIO.CH.CTRL.EN",
+    "description": "AUDIO.CH.CTRL.EN: set(v) changes only bits [0, 1) of the register",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "EN",
+      "bit_offset": 0,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 1
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:AUDIO.CH.CTRL.GAIN",
+    "kind": "surface.field_exists",
+    "path": "AUDIO.CH.CTRL.GAIN",
+    "description": "AUDIO.CH.CTRL.GAIN: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "GAIN",
+      "bit_offset": 1,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 30
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:AUDIO.CH.CTRL.GAIN",
+    "kind": "field.roundtrip",
+    "path": "AUDIO.CH.CTRL.GAIN",
+    "description": "AUDIO.CH.CTRL.GAIN: for all v in [0, 15], set(v) then get() returns v",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "GAIN",
+      "bit_offset": 1,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 30
+    }
+  },
+  {
+    "id": "prop:field.width_bound:AUDIO.CH.CTRL.GAIN",
+    "kind": "field.width_bound",
+    "path": "AUDIO.CH.CTRL.GAIN",
+    "description": "AUDIO.CH.CTRL.GAIN: set(v) rejects every v in [16, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "GAIN",
+      "bit_offset": 1,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 30
+    }
+  },
+  {
+    "id": "prop:field.position:AUDIO.CH.CTRL.GAIN",
+    "kind": "field.position",
+    "path": "AUDIO.CH.CTRL.GAIN",
+    "description": "AUDIO.CH.CTRL.GAIN: set(v) changes only bits [1, 5) of the register",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "GAIN",
+      "bit_offset": 1,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 30
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:AUDIO.CH.CTRL.MUTE",
+    "kind": "surface.field_exists",
+    "path": "AUDIO.CH.CTRL.MUTE",
+    "description": "AUDIO.CH.CTRL.MUTE: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "MUTE",
+      "bit_offset": 5,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 32
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:AUDIO.CH.CTRL.MUTE",
+    "kind": "field.roundtrip",
+    "path": "AUDIO.CH.CTRL.MUTE",
+    "description": "AUDIO.CH.CTRL.MUTE: for all v in [0, 1], set(v) then get() returns v",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "MUTE",
+      "bit_offset": 5,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 32
+    }
+  },
+  {
+    "id": "prop:field.width_bound:AUDIO.CH.CTRL.MUTE",
+    "kind": "field.width_bound",
+    "path": "AUDIO.CH.CTRL.MUTE",
+    "description": "AUDIO.CH.CTRL.MUTE: set(v) rejects every v in [2, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "MUTE",
+      "bit_offset": 5,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 32
+    }
+  },
+  {
+    "id": "prop:field.position:AUDIO.CH.CTRL.MUTE",
+    "kind": "field.position",
+    "path": "AUDIO.CH.CTRL.MUTE",
+    "description": "AUDIO.CH.CTRL.MUTE: set(v) changes only bits [5, 6) of the register",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "CTRL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741824
+        },
+        {
+          "channel": 1,
+          "address": 1073741840
+        },
+        {
+          "channel": 2,
+          "address": 1073741856
+        },
+        {
+          "channel": 3,
+          "address": 1073741872
+        }
+      ],
+      "field": "MUTE",
+      "bit_offset": 5,
+      "bit_width": 1,
+      "max_value": 1,
+      "mask": 32
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:AUDIO.CH.LEVEL",
+    "kind": "surface.register_exists",
+    "path": "AUDIO.CH.LEVEL",
+    "description": "AUDIO.CH.LEVEL: a typed register accessor exists",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "LEVEL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741828
+        },
+        {
+          "channel": 1,
+          "address": 1073741844
+        },
+        {
+          "channel": 2,
+          "address": 1073741860
+        },
+        {
+          "channel": 3,
+          "address": 1073741876
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:AUDIO.CH.LEVEL",
+    "kind": "reset.value",
+    "path": "AUDIO.CH.LEVEL",
+    "description": "AUDIO.CH.LEVEL: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "LEVEL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741828
+        },
+        {
+          "channel": 1,
+          "address": 1073741844
+        },
+        {
+          "channel": 2,
+          "address": 1073741860
+        },
+        {
+          "channel": 3,
+          "address": 1073741876
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:AUDIO.CH.LEVEL",
+    "kind": "access.read_value",
+    "path": "AUDIO.CH.LEVEL",
+    "description": "AUDIO.CH.LEVEL: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "LEVEL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741828
+        },
+        {
+          "channel": 1,
+          "address": 1073741844
+        },
+        {
+          "channel": 2,
+          "address": 1073741860
+        },
+        {
+          "channel": 3,
+          "address": 1073741876
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_rejected:AUDIO.CH.LEVEL",
+    "kind": "access.write_rejected",
+    "path": "AUDIO.CH.LEVEL",
+    "description": "AUDIO.CH.LEVEL: register is read-only; no write() is exposed",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": "CH",
+      "register": "LEVEL",
+      "instances": [
+        {
+          "channel": 0,
+          "address": 1073741828
+        },
+        {
+          "channel": 1,
+          "address": 1073741844
+        },
+        {
+          "channel": 2,
+          "address": 1073741860
+        },
+        {
+          "channel": 3,
+          "address": 1073741876
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:AUDIO.MASTER",
+    "kind": "surface.register_exists",
+    "path": "AUDIO.MASTER",
+    "description": "AUDIO.MASTER: a typed register accessor exists",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:AUDIO.MASTER",
+    "kind": "reset.value",
+    "path": "AUDIO.MASTER",
+    "description": "AUDIO.MASTER: fresh SimBus holds reset value 0x00000080 at every instance address",
+    "params": {
+      "reset_value": 128,
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:AUDIO.MASTER",
+    "kind": "access.read_value",
+    "path": "AUDIO.MASTER",
+    "description": "AUDIO.MASTER: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_accepted:AUDIO.MASTER",
+    "kind": "access.write_accepted",
+    "path": "AUDIO.MASTER",
+    "description": "AUDIO.MASTER: write(v) stores v (masked to 32 bits) at the spec address",
+    "params": {
+      "size": 32,
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:AUDIO.MASTER.VOL",
+    "kind": "surface.field_exists",
+    "path": "AUDIO.MASTER.VOL",
+    "description": "AUDIO.MASTER.VOL: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ],
+      "field": "VOL",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:AUDIO.MASTER.VOL",
+    "kind": "field.roundtrip",
+    "path": "AUDIO.MASTER.VOL",
+    "description": "AUDIO.MASTER.VOL: for all v in [0, 255], set(v) then get() returns v",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ],
+      "field": "VOL",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:field.width_bound:AUDIO.MASTER.VOL",
+    "kind": "field.width_bound",
+    "path": "AUDIO.MASTER.VOL",
+    "description": "AUDIO.MASTER.VOL: set(v) rejects every v in [256, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ],
+      "field": "VOL",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:field.position:AUDIO.MASTER.VOL",
+    "kind": "field.position",
+    "path": "AUDIO.MASTER.VOL",
+    "description": "AUDIO.MASTER.VOL: set(v) changes only bits [0, 8) of the register",
+    "params": {
+      "peripheral": "AUDIO",
+      "group": null,
+      "register": "MASTER",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073741888
+        }
+      ],
+      "field": "VOL",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:SENS.CFG",
+    "kind": "surface.register_exists",
+    "path": "SENS.CFG",
+    "description": "SENS.CFG: a typed register accessor exists",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:SENS.CFG",
+    "kind": "reset.value",
+    "path": "SENS.CFG",
+    "description": "SENS.CFG: fresh SimBus holds reset value 0x00000001 at every instance address",
+    "params": {
+      "reset_value": 1,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:SENS.CFG",
+    "kind": "access.read_value",
+    "path": "SENS.CFG",
+    "description": "SENS.CFG: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_accepted:SENS.CFG",
+    "kind": "access.write_accepted",
+    "path": "SENS.CFG",
+    "description": "SENS.CFG: write(v) stores v (masked to 32 bits) at the spec address",
+    "params": {
+      "size": 32,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:SENS.CFG.MODE",
+    "kind": "surface.field_exists",
+    "path": "SENS.CFG.MODE",
+    "description": "SENS.CFG.MODE: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "MODE",
+      "bit_offset": 0,
+      "bit_width": 3,
+      "max_value": 7,
+      "mask": 7
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:SENS.CFG.MODE",
+    "kind": "field.roundtrip",
+    "path": "SENS.CFG.MODE",
+    "description": "SENS.CFG.MODE: for all v in [0, 7], set(v) then get() returns v",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "MODE",
+      "bit_offset": 0,
+      "bit_width": 3,
+      "max_value": 7,
+      "mask": 7
+    }
+  },
+  {
+    "id": "prop:field.width_bound:SENS.CFG.MODE",
+    "kind": "field.width_bound",
+    "path": "SENS.CFG.MODE",
+    "description": "SENS.CFG.MODE: set(v) rejects every v in [8, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "MODE",
+      "bit_offset": 0,
+      "bit_width": 3,
+      "max_value": 7,
+      "mask": 7
+    }
+  },
+  {
+    "id": "prop:field.position:SENS.CFG.MODE",
+    "kind": "field.position",
+    "path": "SENS.CFG.MODE",
+    "description": "SENS.CFG.MODE: set(v) changes only bits [0, 3) of the register",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "MODE",
+      "bit_offset": 0,
+      "bit_width": 3,
+      "max_value": 7,
+      "mask": 7
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:SENS.CFG.RANGE",
+    "kind": "surface.field_exists",
+    "path": "SENS.CFG.RANGE",
+    "description": "SENS.CFG.RANGE: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "RANGE",
+      "bit_offset": 3,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 24
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:SENS.CFG.RANGE",
+    "kind": "field.roundtrip",
+    "path": "SENS.CFG.RANGE",
+    "description": "SENS.CFG.RANGE: for all v in [0, 3], set(v) then get() returns v",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "RANGE",
+      "bit_offset": 3,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 24
+    }
+  },
+  {
+    "id": "prop:field.width_bound:SENS.CFG.RANGE",
+    "kind": "field.width_bound",
+    "path": "SENS.CFG.RANGE",
+    "description": "SENS.CFG.RANGE: set(v) rejects every v in [4, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "RANGE",
+      "bit_offset": 3,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 24
+    }
+  },
+  {
+    "id": "prop:field.position:SENS.CFG.RANGE",
+    "kind": "field.position",
+    "path": "SENS.CFG.RANGE",
+    "description": "SENS.CFG.RANGE: set(v) changes only bits [3, 5) of the register",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CFG",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807360
+        }
+      ],
+      "field": "RANGE",
+      "bit_offset": 3,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 24
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:SENS.DATA",
+    "kind": "surface.register_exists",
+    "path": "SENS.DATA",
+    "description": "SENS.DATA: a typed register accessor exists",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "DATA",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807364
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:SENS.DATA",
+    "kind": "reset.value",
+    "path": "SENS.DATA",
+    "description": "SENS.DATA: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "DATA",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807364
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:SENS.DATA",
+    "kind": "access.read_value",
+    "path": "SENS.DATA",
+    "description": "SENS.DATA: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "DATA",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807364
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_rejected:SENS.DATA",
+    "kind": "access.write_rejected",
+    "path": "SENS.DATA",
+    "description": "SENS.DATA: register is read-only; no write() is exposed",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "DATA",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807364
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:SENS.CALIB",
+    "kind": "surface.register_exists",
+    "path": "SENS.CALIB",
+    "description": "SENS.CALIB: a typed register accessor exists",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:SENS.CALIB",
+    "kind": "reset.value",
+    "path": "SENS.CALIB",
+    "description": "SENS.CALIB: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:SENS.CALIB",
+    "kind": "access.read_value",
+    "path": "SENS.CALIB",
+    "description": "SENS.CALIB: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_accepted:SENS.CALIB",
+    "kind": "access.write_accepted",
+    "path": "SENS.CALIB",
+    "description": "SENS.CALIB: write(v) stores v (masked to 32 bits) at the spec address",
+    "params": {
+      "size": 32,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:SENS.CALIB.OFFSET",
+    "kind": "surface.field_exists",
+    "path": "SENS.CALIB.OFFSET",
+    "description": "SENS.CALIB.OFFSET: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ],
+      "field": "OFFSET",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:SENS.CALIB.OFFSET",
+    "kind": "field.roundtrip",
+    "path": "SENS.CALIB.OFFSET",
+    "description": "SENS.CALIB.OFFSET: for all v in [0, 255], set(v) then get() returns v",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ],
+      "field": "OFFSET",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:field.width_bound:SENS.CALIB.OFFSET",
+    "kind": "field.width_bound",
+    "path": "SENS.CALIB.OFFSET",
+    "description": "SENS.CALIB.OFFSET: set(v) rejects every v in [256, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ],
+      "field": "OFFSET",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:field.position:SENS.CALIB.OFFSET",
+    "kind": "field.position",
+    "path": "SENS.CALIB.OFFSET",
+    "description": "SENS.CALIB.OFFSET: set(v) changes only bits [0, 8) of the register",
+    "params": {
+      "peripheral": "SENS",
+      "group": null,
+      "register": "CALIB",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073807368
+        }
+      ],
+      "field": "OFFSET",
+      "bit_offset": 0,
+      "bit_width": 8,
+      "max_value": 255,
+      "mask": 255
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:CLK.CR",
+    "kind": "surface.register_exists",
+    "path": "CLK.CR",
+    "description": "CLK.CR: a typed register accessor exists",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:CLK.CR",
+    "kind": "reset.value",
+    "path": "CLK.CR",
+    "description": "CLK.CR: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:CLK.CR",
+    "kind": "access.read_value",
+    "path": "CLK.CR",
+    "description": "CLK.CR: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_accepted:CLK.CR",
+    "kind": "access.write_accepted",
+    "path": "CLK.CR",
+    "description": "CLK.CR: write(v) stores v (masked to 32 bits) at the spec address",
+    "params": {
+      "size": 32,
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:CLK.CR.SRC",
+    "kind": "surface.field_exists",
+    "path": "CLK.CR.SRC",
+    "description": "CLK.CR.SRC: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "SRC",
+      "bit_offset": 0,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 3
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:CLK.CR.SRC",
+    "kind": "field.roundtrip",
+    "path": "CLK.CR.SRC",
+    "description": "CLK.CR.SRC: for all v in [0, 3], set(v) then get() returns v",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "SRC",
+      "bit_offset": 0,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 3
+    }
+  },
+  {
+    "id": "prop:field.width_bound:CLK.CR.SRC",
+    "kind": "field.width_bound",
+    "path": "CLK.CR.SRC",
+    "description": "CLK.CR.SRC: set(v) rejects every v in [4, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "SRC",
+      "bit_offset": 0,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 3
+    }
+  },
+  {
+    "id": "prop:field.position:CLK.CR.SRC",
+    "kind": "field.position",
+    "path": "CLK.CR.SRC",
+    "description": "CLK.CR.SRC: set(v) changes only bits [0, 2) of the register",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "SRC",
+      "bit_offset": 0,
+      "bit_width": 2,
+      "max_value": 3,
+      "mask": 3
+    }
+  },
+  {
+    "id": "prop:surface.field_exists:CLK.CR.DIV",
+    "kind": "surface.field_exists",
+    "path": "CLK.CR.DIV",
+    "description": "CLK.CR.DIV: getter present, setter present per spec access (read-write field in read-write register)",
+    "params": {
+      "has_getter": true,
+      "has_setter": true,
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "DIV",
+      "bit_offset": 2,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 60
+    }
+  },
+  {
+    "id": "prop:field.roundtrip:CLK.CR.DIV",
+    "kind": "field.roundtrip",
+    "path": "CLK.CR.DIV",
+    "description": "CLK.CR.DIV: for all v in [0, 15], set(v) then get() returns v",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "DIV",
+      "bit_offset": 2,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 60
+    }
+  },
+  {
+    "id": "prop:field.width_bound:CLK.CR.DIV",
+    "kind": "field.width_bound",
+    "path": "CLK.CR.DIV",
+    "description": "CLK.CR.DIV: set(v) rejects every v in [16, 0xFFFFFFFF]",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "DIV",
+      "bit_offset": 2,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 60
+    }
+  },
+  {
+    "id": "prop:field.position:CLK.CR.DIV",
+    "kind": "field.position",
+    "path": "CLK.CR.DIV",
+    "description": "CLK.CR.DIV: set(v) changes only bits [2, 6) of the register",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "CR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872896
+        }
+      ],
+      "field": "DIV",
+      "bit_offset": 2,
+      "bit_width": 4,
+      "max_value": 15,
+      "mask": 60
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:CLK.SR",
+    "kind": "surface.register_exists",
+    "path": "CLK.SR",
+    "description": "CLK.SR: a typed register accessor exists",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "SR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872900
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:CLK.SR",
+    "kind": "reset.value",
+    "path": "CLK.SR",
+    "description": "CLK.SR: fresh SimBus holds reset value 0x00000001 at every instance address",
+    "params": {
+      "reset_value": 1,
+      "peripheral": "CLK",
+      "group": null,
+      "register": "SR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872900
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:CLK.SR",
+    "kind": "access.read_value",
+    "path": "CLK.SR",
+    "description": "CLK.SR: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "SR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872900
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_rejected:CLK.SR",
+    "kind": "access.write_rejected",
+    "path": "CLK.SR",
+    "description": "CLK.SR: register is read-only; no write() is exposed",
+    "params": {
+      "peripheral": "CLK",
+      "group": null,
+      "register": "SR",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073872900
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:SYSCTL.ID",
+    "kind": "surface.register_exists",
+    "path": "SYSCTL.ID",
+    "description": "SYSCTL.ID: a typed register accessor exists",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "ID",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938432
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:SYSCTL.ID",
+    "kind": "reset.value",
+    "path": "SYSCTL.ID",
+    "description": "SYSCTL.ID: fresh SimBus holds reset value 0x0000A100 at every instance address",
+    "params": {
+      "reset_value": 41216,
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "ID",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938432
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:SYSCTL.ID",
+    "kind": "access.read_value",
+    "path": "SYSCTL.ID",
+    "description": "SYSCTL.ID: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "ID",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938432
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_rejected:SYSCTL.ID",
+    "kind": "access.write_rejected",
+    "path": "SYSCTL.ID",
+    "description": "SYSCTL.ID: register is read-only; no write() is exposed",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "ID",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938432
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:SYSCTL.RESET",
+    "kind": "surface.register_exists",
+    "path": "SYSCTL.RESET",
+    "description": "SYSCTL.RESET: a typed register accessor exists",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "RESET",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938436
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:SYSCTL.RESET",
+    "kind": "reset.value",
+    "path": "SYSCTL.RESET",
+    "description": "SYSCTL.RESET: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "RESET",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938436
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_rejected:SYSCTL.RESET",
+    "kind": "access.read_rejected",
+    "path": "SYSCTL.RESET",
+    "description": "SYSCTL.RESET: register is write-only; no read() is exposed",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "RESET",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938436
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_accepted:SYSCTL.RESET",
+    "kind": "access.write_accepted",
+    "path": "SYSCTL.RESET",
+    "description": "SYSCTL.RESET: write(v) stores v (masked to 32 bits) at the spec address",
+    "params": {
+      "size": 32,
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "RESET",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938436
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:surface.register_exists:SYSCTL.STATUS",
+    "kind": "surface.register_exists",
+    "path": "SYSCTL.STATUS",
+    "description": "SYSCTL.STATUS: a typed register accessor exists",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "STATUS",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938440
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:reset.value:SYSCTL.STATUS",
+    "kind": "reset.value",
+    "path": "SYSCTL.STATUS",
+    "description": "SYSCTL.STATUS: fresh SimBus holds reset value 0x00000000 at every instance address",
+    "params": {
+      "reset_value": 0,
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "STATUS",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938440
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.read_value:SYSCTL.STATUS",
+    "kind": "access.read_value",
+    "path": "SYSCTL.STATUS",
+    "description": "SYSCTL.STATUS: read() returns the bus word at the spec address",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "STATUS",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938440
+        }
+      ]
+    }
+  },
+  {
+    "id": "prop:access.write_rejected:SYSCTL.STATUS",
+    "kind": "access.write_rejected",
+    "path": "SYSCTL.STATUS",
+    "description": "SYSCTL.STATUS: register is read-only; no write() is exposed",
+    "params": {
+      "peripheral": "SYSCTL",
+      "group": null,
+      "register": "STATUS",
+      "instances": [
+        {
+          "channel": null,
+          "address": 1073938440
+        }
+      ]
+    }
+  }
+]
